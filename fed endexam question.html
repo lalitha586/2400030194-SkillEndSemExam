@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Student Marks</title>
+  <style>
+    body { font-family: Verdana; padding: 25px; }
+    h3 { color: blue; } 
+    .box { margin-bottom: 14px; display: flex; gap: 10px; }
+    table { border-collapse: collapse; width: 100%; margin-top: 12px; }
+    th, td { border: 1px solid #999; padding: 10px; }
+    th { background: #e4eae8; cursor: pointer; }
+  </style>
+</head>
+<body>
+
+<h3>Student Marks</h3>
+
+<div class="box">
+  <select id="fSub">
+    <option value="all">All</option>
+    <option value="Math">Math</option>
+    <option value="Science">Science</option>
+    <option value="English">English</option>
+  </select>
+
+  <input id="minM" type="number" placeholder="Min" />
+  <input id="maxM" type="number" placeholder="Max" />
+  <button onclick="apply()">Go</button>
+</div>
+
+<table>
+  <thead>
+    <tr>
+      <th onclick="sortIt('name')">Name</th>
+      <th onclick="sortIt('sub')">Subject</th>
+      <th onclick="sortIt('marks')">Marks</th>
+    </tr>
+  </thead>
+  <tbody id="tb"></tbody>
+</table>
+
+<script>
+  let rows = [
+    { name: 'Asha', sub: 'Math', marks: 92 },
+    { name: 'Rahul', sub: 'Science', marks: 81 },
+    { name: 'Kiran', sub: 'English', marks: 75 },
+    { name: 'Maya', sub: 'Math', marks: 88 },
+    { name: 'Sam', sub: 'Science', marks: 95 }
+  ];
+
+  let flip = false;
+
+  function draw(list) {
+    let out = '';
+    list.forEach(r => {
+      out += `<tr><td>${r.name}</td><td>${r.sub}</td><td>${r.marks}</td></tr>`;
+    });
+    document.getElementById('tb').innerHTML = out;
+  }
+
+  function sortIt(key) {
+    rows.sort((a, b) => {
+      if (a[key] < b[key]) return flip ? 1 : -1;
+      if (a[key] > b[key]) return flip ? -1 : 1;
+      return 0;
+    });
+    flip = !flip;
+    draw(rows);
+  }
+
+  function apply() {
+    let s = document.getElementById('fSub').value;
+    let lo = document.getElementById('minM').value;
+    let hi = document.getElementById('maxM').value;
+
+    let list = rows.filter(r => (
+      (s === 'all' || r.sub === s) &&
+      (lo === '' || r.marks >= +lo) &&
+      (hi === '' || r.marks <= +hi)
+    ));
+
+    draw(list);
+  }
+
+  draw(rows);
+</script>
+
+</body>
+</html>
